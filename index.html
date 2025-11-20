@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Genes and Generations</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body, html {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      font-family: 'Inter', 'Segoe UI', sans-serif;
+      color: #e0e0e0;
+      background: #0a0a0a;
+      overflow-x: hidden;
+    }
+
+    /* Animated background */
+    .background-animation {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 20%, #16213e 40%, #0f3460 60%, #533483 80%, #1a1a2e 100%);
+      background-size: 400% 400%;
+      animation: gradientWave 20s ease infinite;
+      z-index: -2;
+    }
+
+    @keyframes gradientWave {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* DNA Helix Animation */
+    .dna-helix {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: -1;
+      overflow: hidden;
+    }
+
+    .dna-strand {
+      position: absolute;
+      width: 2px;
+      height: 100%;
+      background: linear-gradient(to bottom, transparent, #4facfe, #00f5ff, #4facfe, transparent);
+      animation: dnaRotate 8s linear infinite;
+      opacity: 0.3;
+    }
+
+    .dna-strand:nth-child(1) { left: 20%; animation-delay: 0s; }
+    .dna-strand:nth-child(2) { left: 40%; animation-delay: 2s; }
+    .dna-strand:nth-child(3) { left: 60%; animation-delay: 4s; }
+    .dna-strand:nth-child(4) { left: 80%; animation-delay: 6s; }
+
+    @keyframes dnaRotate {
+      0% { transform: rotateY(0deg); }
+      100% { transform: rotateY(360deg); }
+    }
+
+    /* Floating particles */
+    .particle {
+      position: fixed;
+      border-radius: 50%;
+      background: linear-gradient(45deg, #4facfe, #00f5ff);
+      animation: float 6s ease-in-out infinite;
+      opacity: 0.4;
+      z-index: 0;
+    }
+
+    .particle:nth-child(1) { width: 8px; height: 8px; left: 10%; top: 20%; animation-delay: 0s; }
+    .particle:nth-child(2) { width: 6px; height: 6px; left: 30%; top: 60%; animation-delay: 1s; }
+    .particle:nth-child(3) { width: 10px; height: 10px; left: 70%; top: 30%; animation-delay: 2s; }
+    .particle:nth-child(4) { width: 4px; height: 4px; left: 90%; top: 70%; animation-delay: 3s; }
+    .particle:nth-child(5) { width: 7px; height: 7px; left: 50%; top: 10%; animation-delay: 4s; }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px) rotate(0deg); opacity: 0.4; }
+      50% { transform: translateY(-30px) rotate(180deg); opacity: 0.8; }
+    }
+
+    /* Menu button */
+    #menu-btn {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 15px;
+      color: white;
+      font-size: 1.5rem;
+      cursor: pointer;
+      z-index: 1100;
+      user-select: none;
+      padding: 15px 18px;
+      transition: all 0.4s ease;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+    }
+
+    #menu-btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: scale(1.1) rotate(5deg);
+      box-shadow: 0 12px 35px rgba(79, 172, 254, 0.4);
+    }
+
+    /* Top navigation bar */
+    nav#top-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 80px;
+      background: rgba(0, 0, 0, 0.2);
+      backdrop-filter: blur(30px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding-left: 80px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    nav#top-nav a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 500;
+      margin: 0 15px;
+      padding: 12px 25px;
+      border-radius: 30px;
+      transition: all 0.4s ease;
+      position: relative;
+      overflow: hidden;
+      backdrop-filter: blur(10px);
+    }
+
+    nav#top-nav a::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: left 0.6s ease;
+    }
+
+    nav#top-nav a:hover::before {
+      left: 100%;
+    }
+
+    nav#top-nav a:hover {
+      background: linear-gradient(45deg, #4facfe, #00f5ff);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(79, 172, 254, 0.5);
+      color: white;
+    }
+
+    /* Sidebar */
+    nav#sidebar {
+      position: fixed;
+      top: 0;
+      left: -320px;
+      width: 320px;
+      height: 100vh;
+      background: linear-gradient(180deg, #1e3c72, #2a5298, #1e3c72);
+      backdrop-filter: blur(30px);
+      padding-top: 100px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      box-shadow: 10px 0 40px rgba(0, 0, 0, 0.6);
+      transition: left 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      z-index: 1050;
+      border-right: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    nav#sidebar.active {
+      left: 0;
+    }
+
+    nav#sidebar a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 500;
+      padding: 18px 35px;
+      margin: 10px 0;
+      width: 85%;
+      text-align: center;
+      border-radius: 20px;
+      transition: all 0.4s ease;
+      user-select: none;
+      position: relative;
+      overflow: hidden;
+      backdrop-filter: blur(10px);
+    }
+
+    nav#sidebar a::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 100%;
+      background: linear-gradient(45deg, #4facfe, #00f5ff);
+      transition: width 0.4s ease;
+      z-index: -1;
+    }
+
+    nav#sidebar a:hover::before {
+      width: 100%;
+    }
+
+    nav#sidebar a:hover {
+      transform: translateX(15px);
+      box-shadow: 0 8px 25px rgba(79, 172, 254, 0.4);
+    }
+
+    /* Overlay */
+    #overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: linear-gradient(45deg, rgba(0, 0, 0, 0.6), rgba(30, 60, 114, 0.3));
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.5s ease;
+      z-index: 1040;
+    }
+
+    #overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* Header section */
+    header {
+      height: 100vh;
+      width: 100vw;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      background-image: url('https://tse3.mm.bing.net/th/id/OIP.yr-ysr-d19tXI8QVGpWRAwHaDn?pid=Api&P=0&h=180');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      padding-top: 80px;
+    }
+
+    header::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: linear-gradient(135deg, rgba(0, 0, 0, 0.7), rgba(30, 60, 114, 0.4), rgba(0, 0, 0, 0.8));
+      z-index: 0;
+    }
+
+    .text-container {
+      position: relative;
+      z-index: 1;
+      color: white;
+      text-align: center;
+      max-width: 90%;
+      user-select: none;
+      animation: heroEntry 2s ease-out;
+    }
+
+    @keyframes heroEntry {
+      0% {
+        opacity: 0;
+        transform: translateY(50px) scale(0.9);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .text-container h1 {
+      font-size: 5.5em;
+      margin: 0;
+      background: linear-gradient(45deg, #4facfe, #00f5ff, #4facfe);
+      background-size: 200% 200%;
+      animation: gradientText 4s ease infinite;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-shadow: 0 0 50px rgba(79, 172, 254, 0.5);
+      font-weight: 800;
+      letter-spacing: 2px;
+      line-height: 1.2;
+    }
+
+    @keyframes gradientText {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    .text-container .tagline {
+      font-size: 2.2em;
+      margin-top: 20px;
+      font-weight: 400;
+      color: #fff;
+      text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+      animation: fadeInUp 2s ease-out 0.5s both;
+      opacity: 0.9;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 0.9;
+        transform: translateY(0);
+      }
+    }
+
+    /* Pulsing glow effect */
+    .text-container::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(79, 172, 254, 0.3) 0%, transparent 70%);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      animation: pulse 3s ease-in-out infinite;
+      z-index: -1;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.3; }
+      50% { transform: translate(-50%, -50%) scale(1.2); opacity: 0.6; }
+    }
+
+    /* Navigation button */
+    .nav-btn {
+      position: fixed;
+      bottom: 40px;
+      right: 40px;
+      padding: 18px 30px;
+      background: linear-gradient(45deg, #4facfe, #00f5ff);
+      color: white;
+      border: none;
+      border-radius: 50px;
+      font-weight: 600;
+      text-decoration: none;
+      box-shadow: 0 10px 30px rgba(79, 172, 254, 0.5);
+      transition: all 0.4s ease;
+      z-index: 1000;
+      backdrop-filter: blur(15px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      font-size: 1.1rem;
+    }
+
+    .nav-btn:hover {
+      transform: translateY(-5px) scale(1.05);
+      box-shadow: 0 15px 40px rgba(79, 172, 254, 0.7);
+      background: linear-gradient(45deg, #00f5ff, #4facfe);
+    }
+
+    /* Responsive design */
+    @media (max-width: 768px) {
+      .text-container h1 {
+        font-size: 3.5em;
+      }
+
+      .text-container .tagline {
+        font-size: 1.5em;
+      }
+
+      nav#top-nav {
+        flex-wrap: wrap;
+        justify-content: space-around;
+        height: auto;
+        padding: 15px;
+      }
+
+      nav#top-nav a {
+        margin: 8px;
+        padding: 10px 20px;
+      }
+
+      .nav-btn {
+        bottom: 30px;
+        right: 30px;
+        padding: 15px 25px;
+        font-size: 1rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .text-container h1 {
+        font-size: 2.5em;
+      }
+
+      .text-container .tagline {
+        font-size: 1.2em;
+      }
+
+      nav#sidebar {
+        width: 280px;
+        left: -280px;
+      }
+
+      .nav-btn {
+        bottom: 20px;
+        right: 20px;
+        padding: 12px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background Animation -->
+  <div class="background-animation"></div>
+
+  <!-- DNA Helix Animation -->
+  <div class="dna-helix">
+    <div class="dna-strand"></div>
+    <div class="dna-strand"></div>
+    <div class="dna-strand"></div>
+    <div class="dna-strand"></div>
+  </div>
+
+  <!-- Floating Particles -->
+  <div class="particle"></div>
+  <div class="particle"></div>
+  <div class="particle"></div>
+  <div class="particle"></div>
+  <div class="particle"></div>
+
+  <!-- Menu Button -->
+  <button id="menu-btn" aria-label="Open Menu">&#9776;</button>
+
+  <!-- Top Navbar -->
+  <nav id="top-nav">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="intro.html">Intro</a>
+    <a href="abstract.html">Abstract</a>
+    <a href="disorders.html">Disorders</a>
+    <a href="resources.html">Resources</a>
+    <a href="prevention.html">Preventions</a>
+  </nav>
+
+  <!-- Sidebar -->
+  <nav id="sidebar">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="intro.html">Intro</a>
+    <a href="abstract.html">Abstract</a>
+    <a href="disorders.html">Disorders</a>
+    <a href="resources.html">Resources</a>
+    <a href="prevention.html">Preventions</a>
+  </nav>
+
+  <!-- Overlay -->
+  <div id="overlay"></div>
+
+  <!-- Hero Section -->
+  <header id="intro">
+    <div class="text-container">
+      <h1>Genes and Generations</h1>
+      <p class="tagline">Spreading Awareness on Genetic Disorders</p>
+    </div>
+  </header>
+
+  <!-- Next Navigation Button -->
+  <a href="about.html" class="nav-btn">ABOUT →</a>
+
+  <!-- Sidebar toggle script -->
+  <script>
+    const menuBtn = document.getElementById('menu-btn');
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('overlay');
+
+    function toggleSidebar() {
+      sidebar.classList.toggle('active');
+      overlay.classList.toggle('active');
+    }
+
+    menuBtn.addEventListener('click', toggleSidebar);
+    overlay.addEventListener('click', toggleSidebar);
+
+    // Dynamic particle generation
+    function createDynamicParticle() {
+      const particle = document.createElement('div');
+      particle.className = 'particle';
+      particle.style.cssText = `
+        position: fixed;
+        width: ${Math.random() * 8 + 4}px;
+        height: ${Math.random() * 8 + 4}px;
+        left: ${Math.random() * 100}%;
+        top: ${Math.random() * 100}%;
+        border-radius: 50%;
+        background: linear-gradient(45deg, #4facfe, #00f5ff);
+        animation: float ${Math.random() * 4 + 4}s ease-in-out infinite;
+        animation-delay: ${Math.random() * 3}s;
+        opacity: ${Math.random() * 0.6 + 0.2};
+        z-index: 0;
+        pointer-events: none;
+      `;
+      document.body.appendChild(particle);
+
+      setTimeout(() => {
+        particle.remove();
+      }, 8000);
+    }
+
+    // Generate particles periodically
+    setInterval(createDynamicParticle, 2000);
+
+    // Parallax effect on scroll
+    window.addEventListener('scroll', () => {
+      const scrolled = window.pageYOffset;
+      const parallax = document.querySelector('.text-container');
+      const speed = scrolled * 0.5;
+      parallax.style.transform = `translateY(${speed}px)`;
+    });
+
+    // Add mouse move effect
+    document.addEventListener('mousemove', (e) => {
+      const particles = document.querySelectorAll('.particle');
+      const x = e.clientX / window.innerWidth;
+      const y = e.clientY / window.innerHeight;
+      
+      particles.forEach((particle, index) => {
+        const speed = (index + 1) * 0.02;
+        const xOffset = (x - 0.5) * 20 * speed;
+        const yOffset = (y - 0.5) * 20 * speed;
+        particle.style.transform = `translate(${xOffset}px, ${yOffset}px)`;
+      });
+    });
+  </script>
+
+</body>
+</html>

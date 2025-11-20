@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Prevention - Genes and Generations</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body, html {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      font-family: 'Inter', 'Segoe UI', sans-serif;
+      color: #e0e0e0;
+      background: #0a0a0a;
+      overflow-x: hidden;
+    }
+
+    /* Animated background */
+    .background-animation {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 20%, #16213e 40%, #0f3460 60%, #533483 80%, #1a1a2e 100%);
+      background-size: 400% 400%;
+      animation: gradientWave 20s ease infinite;
+      z-index: -2;
+    }
+
+    @keyframes gradientWave {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* DNA Helix Animation */
+    .dna-helix {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: -1;
+      overflow: hidden;
+    }
+
+    .dna-strand {
+      position: absolute;
+      width: 2px;
+      height: 100%;
+      background: linear-gradient(to bottom, transparent, #4facfe, #00f5ff, #4facfe, transparent);
+      animation: dnaRotate 8s linear infinite;
+      opacity: 0.3;
+    }
+
+    .dna-strand:nth-child(1) { left: 20%; animation-delay: 0s; }
+    .dna-strand:nth-child(2) { left: 40%; animation-delay: 2s; }
+    .dna-strand:nth-child(3) { left: 60%; animation-delay: 4s; }
+    .dna-strand:nth-child(4) { left: 80%; animation-delay: 6s; }
+
+    @keyframes dnaRotate {
+      0% { transform: rotateY(0deg); }
+      100% { transform: rotateY(360deg); }
+    }
+
+    /* Floating particles */
+    .particle {
+      position: fixed;
+      border-radius: 50%;
+      background: linear-gradient(45deg, #4facfe, #00f5ff);
+      animation: float 6s ease-in-out infinite;
+      opacity: 0.4;
+      z-index: 0;
+    }
+
+    .particle:nth-child(1) { width: 8px; height: 8px; left: 10%; top: 20%; animation-delay: 0s; }
+    .particle:nth-child(2) { width: 6px; height: 6px; left: 30%; top: 60%; animation-delay: 1s; }
+    .particle:nth-child(3) { width: 10px; height: 10px; left: 70%; top: 30%; animation-delay: 2s; }
+    .particle:nth-child(4) { width: 4px; height: 4px; left: 90%; top: 70%; animation-delay: 3s; }
+    .particle:nth-child(5) { width: 7px; height: 7px; left: 50%; top: 10%; animation-delay: 4s; }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px) rotate(0deg); opacity: 0.4; }
+      50% { transform: translateY(-30px) rotate(180deg); opacity: 0.8; }
+    }
+
+    /* Menu button */
+    #menu-btn {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 15px;
+      color: white;
+      font-size: 1.5rem;
+      cursor: pointer;
+      z-index: 1100;
+      user-select: none;
+      padding: 15px 18px;
+      transition: all 0.4s ease;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+    }
+
+    #menu-btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: scale(1.1) rotate(5deg);
+      box-shadow: 0 12px 35px rgba(79, 172, 254, 0.4);
+    }
+
+    /* Top navigation bar */
+    nav#top-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 80px;
+      background: rgba(0, 0, 0, 0.2);
+      backdrop-filter: blur(30px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding-left: 80px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    nav#top-nav a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 500;
+      margin: 0 15px;
+      padding: 12px 25px;
+      border-radius: 30px;
+      transition: all 0.4s ease;
+      position: relative;
+      overflow: hidden;
+      backdrop-filter: blur(10px);
+    }
+
+    nav#top-nav a::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: left 0.6s ease;
+    }
+
+    nav#top-nav a:hover::before {
+      left: 100%;
+    }
+
+    nav#top-nav a:hover {
+      background: linear-gradient(45deg, #4facfe, #00f5ff);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(79, 172, 254, 0.5);
+      color: white;
+    }
+
+    /* Sidebar */
+    nav#sidebar {
+      position: fixed;
+      top: 0;
+      left: -320px;
+      width: 320px;
+      height: 100vh;
+      background: linear-gradient(180deg, #1e3c72, #2a5298, #1e3c72);
+      backdrop-filter: blur(30px);
+      padding-top: 100px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      box-shadow: 10px 0 40px rgba(0, 0, 0, 0.6);
+      transition: left 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      z-index: 1050;
+      border-right: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    nav#sidebar.active {
+      left: 0;
+    }
+
+    nav#sidebar a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 500;
+      padding: 18px 35px;
+      margin: 10px 0;
+      width: 85%;
+      text-align: center;
+      border-radius: 20px;
+      transition: all 0.4s ease;
+      user-select: none;
+      position: relative;
+      overflow: hidden;
+      backdrop-filter: blur(10px);
+    }
+
+    nav#sidebar a::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 100%;
+      background: linear-gradient(45deg, #4facfe, #00f5ff);
+      transition: width 0.4s ease;
+      z-index: -1;
+    }
+
+    nav#sidebar a:hover::before {
+      width: 100%;
+    }
+
+    nav#sidebar a:hover {
+      transform: translateX(15px);
+      box-shadow: 0 8px 25px rgba(79, 172, 254, 0.4);
+    }
+
+    /* Overlay */
+    #overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: linear-gradient(45deg, rgba(0, 0, 0, 0.6), rgba(30, 60, 114, 0.3));
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.5s ease;
+      z-index: 1040;
+    }
+
+    #overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* Main content */
+    .main-content {
+      position: relative;
+      z-index: 1;
+      padding: 120px 20px 50px;
+      min-height: 100vh;
+    }
+
+    .page-header {
+      text-align: center;
+      margin-bottom: 60px;
+      animation: fadeInUp 1s ease-out;
+    }
+
+    .page-header h1 {
+      font-size: 4rem;
+      margin-bottom: 20px;
+      background: linear-gradient(45deg, #4facfe, #00f5ff, #4facfe);
+      background-size: 200% 200%;
+      animation: gradientText 4s ease infinite;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-shadow: 0 0 50px rgba(79, 172, 254, 0.5);
+      font-weight: 800;
+      letter-spacing: 2px;
+    }
+
+    @keyframes gradientText {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    .page-header p {
+      font-size: 1.4rem;
+      color: #b0b0b0;
+      font-weight: 300;
+      max-width: 600px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Prevention container */
+    .prevention-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+      gap: 30px;
+      padding: 0 20px;
+    }
+
+    .prevention-section {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 25px;
+      padding: 40px;
+      transition: all 0.4s ease;
+      position: relative;
+      overflow: hidden;
+      animation: slideInUp 0.8s ease-out;
+      animation-fill-mode: both;
+    }
+
+    .prevention-section:nth-child(1) { animation-delay: 0.1s; }
+    .prevention-section:nth-child(2) { animation-delay: 0.2s; }
+    .prevention-section:nth-child(3) { animation-delay: 0.3s; }
+    .prevention-section:nth-child(4) { animation-delay: 0.4s; }
+    .prevention-section:nth-child(5) { animation-delay: 0.5s; }
+    .prevention-section:nth-child(6) { animation-delay: 0.6s; }
+
+    @keyframes slideInUp {
+      from {
+        opacity: 0;
+        transform: translateY(50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .prevention-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, #4facfe, #00f5ff);
+      transform: scaleX(0);
+      transition: transform 0.4s ease;
+    }
+
+    .prevention-section:hover::before {
+      transform: scaleX(1);
+    }
+
+    .prevention-section:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 25px 50px rgba(79, 172, 254, 0.3);
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(79, 172, 254, 0.4);
+    }
+
+    .prevention-section h2 {
+      font-size: 1.8rem;
+      margin-bottom: 20px;
+      color: #ffffff;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .prevention-section h2::before {
+      content: attr(data-icon);
+      font-size: 2rem;
+      background: linear-gradient(45deg, #4facfe, #00f5ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .prevention-section p {
+      font-size: 1.1rem;
+      line-height: 1.7;
+      color: #d0d0d0;
+      margin-bottom: 0;
+    }
+
+    .prevention-section ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .prevention-section li {
+      font-size: 1.1rem;
+      line-height: 1.7;
+      color: #d0d0d0;
+      margin-bottom: 15px;
+      padding-left: 30px;
+      position: relative;
+    }
+
+    .prevention-section li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: #4facfe;
+      font-weight: bold;
+      font-size: 1.2rem;
+    }
+
+    /* Navigation buttons */
+    .nav-buttons {
+      display: flex;
+      justify-content: space-between;
+      max-width: 1200px;
+      margin: 60px auto 0;
+      padding: 0 20px;
+    }
+
+    .nav-btn {
+      padding: 18px 30px;
+      background: linear-gradient(45deg, #4facfe, #00f5ff);
+      color: white;
+      border: none;
+      border-radius: 50px;
+      font-weight: 600;
+      text-decoration: none;
+      box-shadow: 0 10px 30px rgba(79, 172, 254, 0.5);
+      transition: all 0.4s ease;
+      backdrop-filter: blur(15px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      font-size: 1.1rem;
+    }
+
+    .nav-btn:hover {
+      transform: translateY(-5px) scale(1.05);
+      box-shadow: 0 15px 40px rgba(79, 172, 254, 0.7);
+      background: linear-gradient(45deg, #00f5ff, #4facfe);
+    }
+
+    /* Responsive design */
+    @media (max-width: 768px) {
+      .page-header h1 {
+        font-size: 2.5rem;
+      }
+
+      .page-header p {
+        font-size: 1.2rem;
+        padding: 0 10px;
+      }
+
+      .prevention-container {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 0 10px;
+      }
+
+      .prevention-section {
+        padding: 30px 25px;
+      }
+
+      .prevention-section h2 {
+        font-size: 1.5rem;
+        flex-direction: column;
+        text-align: center;
+        gap: 10px;
+      }
+
+      nav#top-nav {
+        height: auto;
+        padding: 15px;
+        flex-wrap: wrap;
+        justify-content: space-around;
+      }
+
+      nav#top-nav a {
+        margin: 8px;
+        padding: 10px 20px;
+      }
+
+      .nav-buttons {
+        flex-direction: column;
+        gap: 20px;
+        align-items: center;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .page-header h1 {
+        font-size: 2rem;
+      }
+
+      .prevention-section {
+        padding: 25px 20px;
+      }
+
+      nav#sidebar {
+        width: 280px;
+        left: -280px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Background Animation -->
+  <div class="background-animation"></div>
+
+  <!-- DNA Helix Animation -->
+  <div class="dna-helix">
+    <div class="dna-strand"></div>
+    <div class="dna-strand"></div>
+    <div class="dna-strand"></div>
+    <div class="dna-strand"></div>
+  </div>
+
+  <!-- Floating Particles -->
+  <div class="particle"></div>
+  <div class="particle"></div>
+  <div class="particle"></div>
+  <div class="particle"></div>
+  <div class="particle"></div>
+
+  <!-- Menu Button -->
+  <button id="menu-btn" aria-label="Open Menu">&#9776;</button>
+
+  <!-- Top Navbar -->
+  <nav id="top-nav">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="intro.html">Intro</a>
+    <a href="abstract.html">Abstract</a>
+    <a href="disorders.html">Disorders</a>
+    <a href="resources.html">Resources</a>
+    <a href="prevention.html">Preventions</a>
+  </nav>
+
+  <!-- Sidebar -->
+  <nav id="sidebar">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="intro.html">Intro</a>
+    <a href="abstract.html">Abstract</a>
+    <a href="disorders.html">Disorders</a>
+    <a href="resources.html">Resources</a>
+    <a href="prevention.html">Preventions</a>
+  </nav>
+
+  <!-- Overlay -->
+  <div id="overlay"></div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <div class="page-header">
+      <h1>Prevention & Awareness</h1>
+      <p>Understand how to reduce the risk of genetic disorders and stay informed about your genetic health</p>
+    </div>
+
+    <div class="prevention-container">
+      <section class="prevention-section">
+        <h2 data-icon="🧬">Importance of Awareness</h2>
+        <p>Awareness is the first step to prevention. Understanding your family's medical history and learning how genetics affect health can help you take proactive steps toward well-being and make informed decisions about your health journey.</p>
+      </section>
+
+      <section class="prevention-section">
+        <h2 data-icon="👨‍👩‍👧‍👦">Know Your Family History</h2>
+        <ul>
+          <li>Collect comprehensive health records of parents, grandparents, siblings, and close relatives to build a complete picture</li>
+          <li>Identify patterns like diabetes, heart disease, cancer, or genetic syndromes that may run in your family</li>
+          <li>Share this detailed history with your doctor for better diagnosis, screening recommendations, and personalized care</li>
+        </ul>
+      </section>
+
+      <section class="prevention-section">
+        <h2 data-icon="🧪">Genetic Counseling & Testing</h2>
+        <ul>
+          <li>Seek professional genetic counseling if you have a family history of inherited disorders or genetic conditions</li>
+          <li>Advanced testing can detect carriers or inherited conditions before symptoms appear, enabling early intervention</li>
+          <li>Particularly valuable before planning a family, during pregnancy, or when considering reproductive choices</li>
+        </ul>
+      </section>
+
+      <section class="prevention-section">
+        <h2 data-icon="🍎">Healthy Lifestyle Choices</h2>
+        <ul>
+          <li>Maintain a balanced diet rich in vitamins, minerals, antioxidants, and nutrients that support genetic health</li>
+          <li>Exercise regularly and avoid harmful habits like smoking, excessive drinking, or exposure to environmental toxins</li>
+          <li>Manage stress effectively through meditation, adequate sleep, mental health care, and work-life balance</li>
+        </ul>
+      </section>
+
+      <section class="prevention-section">
+        <h2 data-icon="🔍">Regular Screenings & Early Detection</h2>
+        <ul>
+          <li>Schedule regular health checkups and specialized screenings based on your personal genetic risk profile</li>
+          <li>Many conditions like cancer, diabetes, and heart disease are significantly more manageable when detected early</li>
+          <li>Work with your healthcare provider to develop personalized screening schedules and prevention strategies</li>
+        </ul>
+      </section>
+
+      <section class="prevention-section">
+        <h2 data-icon="📢">Spread Awareness</h2>
+        <ul>
+          <li>Educate your family and community about inherited disorders, prevention strategies, and available resources</li>
+          <li>Use social media platforms or community health drives to share preventive knowledge and success stories</li>
+          <li>Advocate for genetic literacy in schools, public health programs, and community education initiatives</li>
+        </ul>
+      </section>
+    </div>
+
+    <div class="nav-buttons">
+      <a href="resources.html" class="nav-btn">← RESOURCES</a>
+      <a href="index.html" class="nav-btn">HOME →</a>
+    </div>
+  </div>
+
+  <script>
+    const menuBtn = document.getElementById('menu-btn');
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('overlay');
+
+    function toggleSidebar() {
+      sidebar.classList.toggle('active');
+      overlay.classList.toggle('active');
+    }
+
+    menuBtn.addEventListener('click', toggleSidebar);
+    overlay.addEventListener('click', toggleSidebar);
+
+    // Dynamic particle generation
+    function createDynamicParticle() {
+      const particle = document.createElement('div');
+      particle.className = 'particle';
+      particle.style.cssText = `
+        position: fixed;
+        width: ${Math.random() * 8 + 4}px;
+        height: ${Math.random() * 8 + 4}px;
+        left: ${Math.random() * 100}%;
+        top: ${Math.random() * 100}%;
+        border-radius: 50%;
+        background: linear-gradient(45deg, #4facfe, #00f5ff);
+        animation: float ${Math.random() * 4 + 4}s ease-in-out infinite;
+        animation-delay: ${Math.random() * 3}s;
+        opacity: ${Math.random() * 0.6 + 0.2};
+        z-index: 0;
+        pointer-events: none;
+      `;
+      document.body.appendChild(particle);
+
+      setTimeout(() => {
+        particle.remove();
+      }, 8000);
+    }
+
+    // Generate particles periodically
+    setInterval(createDynamicParticle, 2000);
+
+    // Parallax effect on scroll
+    window.addEventListener('scroll', () => {
+      const scrolled = window.pageYOffset;
+      const particles = document.querySelectorAll('.particle');
+      
+      particles.forEach((particle, index) => {
+        const speed = (index + 1) * 0.5;
+        particle.style.transform = `translateY(${scrolled * speed * 0.1}px)`;
+      });
+    });
+
+    // Add mouse move effect
+    document.addEventListener('mousemove', (e) => {
+      const particles = document.querySelectorAll('.particle');
+      const x = e.clientX / window.innerWidth;
+      const y = e.clientY / window.innerHeight;
+      
+      particles.forEach((particle, index) => {
+        const speed = (index + 1) * 0.02;
+        const xOffset = (x - 0.5) * 20 * speed;
+        const yOffset = (y - 0.5) * 20 * speed;
+        particle.style.transform = `translate(${xOffset}px, ${yOffset}px)`;
+      });
+    });
+
+    // Add intersection observer for animations
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.animationPlayState = 'running';
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.prevention-section').forEach(section => {
+      observer.observe(section);
+    });
+  </script>
+</body>
+</html>
